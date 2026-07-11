@@ -44,7 +44,8 @@
   <h2>Why trust the numbers</h2>
   <p>The forecast pipeline is backtested on <strong>2,819 walk-forward monthly
   forecasts</strong> over up to seven decades of public FRED data — every one produced
-  through the real engine path and scored with proper scoring rules
+  through the real engine path and scored with proper scoring rules (Brier, log loss)
+  plus calibration error (ECE)
   (<a href="https://github.com/cogswellspacely8-star/simengine/blob/main/docs/backtests/2026-07-06-fred-monthly-calibration.md">full report</a>):</p>
   <table>
     <tr><th>Task</th><th class="num">n</th><th class="num">Brier</th><th class="num">ECE</th></tr>
