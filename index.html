@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SimEngine — Monte Carlo decision intelligence for AI agents</title>
+<meta name="description" content="Give your agent a real outcome-distribution calculator: validated, schema-contracted Monte Carlo simulation with a proceed/escalate decision gate, over MCP.">
+<style>
+  :root { --fg:#1a1a1a; --bg:#fdfdfc; --accent:#0b5cad; --muted:#666; --line:#e3e1dc; }
+  @media (prefers-color-scheme: dark) {
+    :root { --fg:#e8e6e3; --bg:#141414; --accent:#6db3f2; --muted:#9a9a9a; --line:#2c2c2c; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; font:17px/1.6 system-ui, sans-serif; color:var(--fg); background:var(--bg); }
+  main { max-width: 720px; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+  h1 { font-size: 2rem; line-height:1.2; margin: 0 0 .5rem; }
+  h2 { font-size: 1.25rem; margin: 2.5rem 0 .75rem; }
+  .sub { color: var(--muted); font-size: 1.05rem; margin: 0 0 2rem; }
+  pre { background: rgba(127,127,127,.12); padding: .75rem 1rem; border-radius: 6px; overflow-x:auto; }
+  code { font-family: ui-monospace, monospace; font-size: .95em; }
+  table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+  th, td { text-align: left; padding: .4rem .6rem; border-bottom: 1px solid var(--line); }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .note { color: var(--muted); font-size: .9rem; }
+  .cta { display:inline-block; padding:.6rem 1.2rem; border-radius:6px; background:var(--accent); color:#fff; text-decoration:none; }
+  a { color: var(--accent); }
+  footer { margin-top:3rem; padding-top:1rem; border-top:1px solid var(--line); font-size:.85rem; color:var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Stop your agent from acting on overconfident guesses.</h1>
+  <p class="sub">SimEngine gives an AI agent a real outcome-distribution calculator:
+  schema-contracted Monte Carlo simulation, chance/CVaR safety constraints, and a
+  <strong>proceed / escalate</strong> decision gate — over MCP, pure Python stdlib,
+  zero dependencies.</p>
+
+  <h2>Run it now</h2>
+  <pre><code>uvx simengine-mcp</code></pre>
+  <p>Or find it on the <a href="https://registry.modelcontextprotocol.io/?search=simengine">official MCP registry</a>,
+  or <a href="https://github.com/cogswellspacely8-star/simengine">clone the engine</a> —
+  web UI, HTTP API, and CLI included. Python 3.8+ is the only requirement.</p>
+
+  <h2>Why trust the numbers</h2>
+  <p>The forecast pipeline is backtested on <strong>2,819 walk-forward monthly
+  forecasts</strong> over up to seven decades of public FRED data — every one produced
+  through the real engine path and scored with proper scoring rules
+  (<a href="https://github.com/cogswellspacely8-star/simengine/blob/main/docs/backtests/2026-07-06-fred-monthly-calibration.md">full report</a>):</p>
+  <table>
+    <tr><th>Task</th><th class="num">n</th><th class="num">Brier</th><th class="num">ECE</th></tr>
+    <tr><td>CPI inflation &gt; 0.25% MoM</td><td class="num">831</td><td class="num">0.2317</td><td class="num">0.081</td></tr>
+    <tr><td>Industrial production falls</td><td class="num">1,168</td><td class="num">0.2379</td><td class="num">0.060</td></tr>
+    <tr><td>Unemployment rate rises</td><td class="num">820</td><td class="num">0.2515</td><td class="num">0.171</td></tr>
+  </table>
+  <p class="note">This validates that engine-produced probabilities are
+  <em>calibrated</em>, not that they beat markets. SimEngine models outcome risk —
+  the spread of results given uncertain inputs — as decision support. It is not
+  financial advice and issues no trade signals.</p>
+
+  <h2>The decision gate</h2>
+  <p>An agent hands <code>decide_under_uncertainty</code> a quick model of a decision
+  and the outcome range it can live with. The engine runs thousands of futures and
+  answers: <em>“82% of simulated outcomes keep cash above zero — that clears your 80%
+  bar, proceed”</em> — or <em>escalate</em>, with the tail risk spelled out.
+  Nine tools total: simulate, validate, optimize, Bayesian update, sensitivity,
+  convergence, baseline comparison, domain listing, and the gate.</p>
+
+  <h2 id="waitlist">Hosted endpoint — join the waitlist</h2>
+  <p>A managed, agent-ready HTTPS endpoint is coming: no install, instant API key,
+  free tier. Leave an email and you'll get an invite when it opens.</p>
+  <p><a class="cta" href="mailto:venturehorizonllc@gmail.com?subject=SimEngine%20hosted%20waitlist&body=Please%20add%20me%20to%20the%20hosted%20SimEngine%20waitlist.">Join the waitlist by email</a></p>
+  <p class="note">One email when the hosted tier opens. Nothing else.</p>
+
+  <footer>
+    Engine: Apache-2.0, <a href="https://github.com/cogswellspacely8-star/simengine">open source</a>.
+    Hosted service: commercial (Venture Horizon LLC / OtrovertLabs).
+  </footer>
+</main>
+</body>
+</html>
